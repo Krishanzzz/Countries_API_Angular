@@ -1,0 +1,22 @@
+<div class="input-container">
+<select [(ngModel)] = 'searchType' class="drop-down">
+    <option value="name">Name</option>
+    <option value="code">Code</option>
+    <option value="region">Region</option>
+    <option value="capital">Capital</option>
+</select>
+<input type="text" [(ngModel)]="searchValue" placeholder="Enter the value here" class="searchBox"/>
+<button (click)="search()">Search</button>
+</div>
+
+<p *ngIf="loading">Loading...</p>
+<p *ngIf="error">Error...</p>
+<div class="results">
+    <div class="country-card" *ngFor="let c of countries">
+        <img [src]="c.flags.png" [alt]="c.flags.alt || c.name.common" />
+        <h3>{{c.name.common}}</h3>
+        <p><b>Code : </b>{{c.cca2}}</p>
+        <p><b>Region : </b>{{c.region}}</p>
+        <p><b>Capital : </b>{{c.capital[0]}}</p>
+    </div>
+</div>

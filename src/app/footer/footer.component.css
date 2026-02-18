@@ -1,0 +1,12 @@
+.footer{
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    background-color: aqua;
+    padding: 10px;
+}
+h3{
+    float: left;
+    margin: 30px;
+}
